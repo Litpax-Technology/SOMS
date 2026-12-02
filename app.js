@@ -748,7 +748,8 @@ async function saveReceiving(po){
   const btn=$('#rvSave'); btn.disabled=true; btn.innerHTML='<span class="spinner"></span>';
   try{
     await api({action:'addReceiving',PO_No:po,Material:mat,ReceivedQty:recv,AcceptedQty:acc,RejectedQty:rej,
-      ReceivedDate:$('#rvDate').value,ReceivedBy:State.user.Name,Remarks:$('#rvRemarks').value});
+      ReceivedDate:$('#rvDate').value,ReceivedBy:State.user.Name,Remarks:$('#rvRemarks').value,
+      AllowExcess:allowExcess});
     toast('Receiving recorded','success');
     closeModal(); await loadAll(); render();
   }catch(e){ toast(e.message,'error'); btn.disabled=false; btn.textContent='Save GRN'; }
