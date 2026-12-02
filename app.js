@@ -738,6 +738,13 @@ async function saveReceiving(po){
   let acc=$('#rvAcc').value==='' ? recv : Number($('#rvAcc').value);
   let rej=$('#rvRej').value==='' ? 0 : Number($('#rvRej').value);
   if(acc+rej!==recv) return toast('Accepted + Rejected must equal Received','error');
+  const pend=Number($('#rvMat').selectedOptions[0].dataset.pend)||0;
+  let allowExcess='';
+  if(recv>pend){
+    if(!confirm(`Pending sirf ${pend} hai. ${recv-pend} extra receive karna hai?`)) return;
+    if(!$('#rvRemarks').value.trim()) return toast('Extra maal ke liye Remarks likho (kyun aaya)','error');
+    allowExcess='1';
+  }
   const btn=$('#rvSave'); btn.disabled=true; btn.innerHTML='<span class="spinner"></span>';
   try{
     await api({action:'addReceiving',PO_No:po,Material:mat,ReceivedQty:recv,AcceptedQty:acc,RejectedQty:rej,
